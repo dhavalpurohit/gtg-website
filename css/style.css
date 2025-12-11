@@ -14,7 +14,7 @@
   --text-light: #555;
   --text-white: #ffffff;
   --bg-light: #f9f9f9;
-  --border-color: #ddd;
+  --border-color: #b8b8b8;
   --spacing: 1rem;
   --radius: 8px;
   --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
@@ -58,7 +58,7 @@ img {
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1450px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
@@ -130,10 +130,17 @@ img {
 }
 
 .logo {
-  font-size: 1.8rem;
+  font-size: 30px;
   font-weight: 800;
   letter-spacing: -0.5px;
-  color: #2c4c3b; /* Matches dark green of logo in ref */
+  background: linear-gradient(
+    180deg,
+    rgba(3, 46, 21, 0.6) 0%,
+    rgba(1, 102, 48, 0.6) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .logo.white {
@@ -162,9 +169,9 @@ img {
 }
 
 .nav-links a {
-  font-size: 1rem;
-  color: #4a5d52; /* Muted green/grey */
-  font-weight: 500;
+  font-size: 16px;
+  color: rgba(22, 36, 86, 1);
+  font-weight: 400;
 }
 
 .nav-links a::after {
@@ -179,6 +186,67 @@ img {
 }
 
 .nav-links a:hover {
+  color: #032e15;
+}
+
+/* Dropdown Menu */
+.dropdown {
+  position: relative;
+}
+
+.dropdown .arrow-down {
+  font-size: 0.7rem;
+  margin-left: 4px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.dropdown:hover .arrow-down {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 200px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 10px 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1000;
+  pointer-events: none; /* Prevent clicking when hidden */
+}
+
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdown-menu li {
+  display: block;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-menu li a:after {
+  display: none; /* Remove underline animation from main nav */
+}
+
+.dropdown-menu li a:hover {
+  background-color: #f5f5f5;
   color: #032e15;
 }
 
@@ -331,29 +399,35 @@ img {
 
 /* Specific override for h1 to match bold image look */
 .hero-text h1 {
-  font-size: 3.5rem;
-  line-height: 1.1;
+  font-size: 56px;
   margin-bottom: 1.5rem;
-  color: #014922;
+  color: rgba(3, 46, 21, 1);
+  font-weight: 700;
+  font-style: Bold;
+  line-height: 112.00000000000001%;
+  letter-spacing: -1.33px;
 }
 
 .badge-pill {
-  background-color: rgba(69, 99, 81, 0.6); /* Semi-transparent green pill */
-  backdrop-filter: blur(5px);
-  color: white;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 46, 21, 0.6) 0%,
+    rgba(1, 102, 48, 0.6) 100%
+  );
+  color: #fff;
   padding: 8px 16px;
   border-radius: 30px;
   font-size: 0.9rem;
   display: inline-flex;
   align-items: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 27px;
   font-weight: 500;
 }
 
 .hero-text h1 {
   font-size: 4.5rem; /* Larger title */
   line-height: 1.1;
-  margin-bottom: 2.5rem;
+  margin-bottom: 40px;
   color: #032010; /* Very dark green/black */
   font-weight: 800;
 }
@@ -365,17 +439,30 @@ img {
 }
 
 .hero-stats .stat strong {
-  font-size: 2.5rem;
   display: block;
-  color: #4a6358; /* Muted greenish grey */
-  font-weight: 700;
-  line-height: 1;
   margin-bottom: 5px;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 72px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 46, 21, 0.6) 0%,
+    rgba(1, 102, 48, 0.6) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-stats .stat p {
-  font-size: 1rem;
-  color: #555;
+  font-weight: 300;
+  font-style: Light;
+  font-size: 22px;
+  line-height: 104%;
+  letter-spacing: 0px;
+  color: rgba(13, 84, 43, 1);
 }
 
 /* Hide the separate image container as it's now bg */
@@ -395,7 +482,7 @@ img {
 
 /* --- Product Section --- */
 .product-section {
-  padding: 4rem 0;
+  padding: 146px 0;
 }
 
 .product-section .container {
@@ -408,8 +495,12 @@ img {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  max-width: 610px;
 }
 
+.product-info-wrapper {
+  max-width: 610px;
+}
 .main-gallery-view {
   position: relative;
   width: 100%;
@@ -427,7 +518,6 @@ img {
   /* Ensure image stays above background but below controls */
   position: relative;
   z-index: 1;
-  padding-bottom: 60px; /* Space for controls */
 }
 
 .slider-controls {
@@ -444,15 +534,15 @@ img {
 
 .gallery-arrow {
   background: transparent;
-  border: 1px solid #1f3c2b; /* Dark Green thin border */
-  width: 48px;
-  height: 48px;
+  border: 1px solid #032e15; /* Dark Green thin border */
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   cursor: pointer;
   display: flex; /* Flex center for SVG */
   align-items: center;
   justify-content: center;
-  color: #1f3c2b;
+  color: #032e15;
   transition: all 0.3s ease;
   padding: 0;
 }
@@ -468,7 +558,7 @@ img {
 }
 
 .gallery-arrow:hover {
-  background: #1f3c2b;
+  background: #032e15;
   color: #fff;
 }
 
@@ -481,20 +571,20 @@ img {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 1px solid #1f3c2b;
+  border: 1px solid #032e15;
   background: transparent;
   cursor: pointer;
   transition: all 0.3s;
 }
 
 .dot.active {
-  background: #1f3c2b; /* Dark green fill */
+  background: #032e15; /* Dark green fill */
 }
 
 .gallery-thumbnails {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(4, 0fr);
+  gap: 28px;
 }
 
 .thumb {
@@ -504,6 +594,10 @@ img {
   transition: var(--transition);
   border: 2px solid transparent;
   background: #f5f5f5; /* Light bg for thumbs too */
+  width: 130px;
+  height: 130px;
+  min-width: 130px;
+  min-height: 130px;
 }
 
 .thumb.active,
@@ -514,25 +608,32 @@ img {
 
 /* Product Info */
 .product-title {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0px;
+  color: #032e15;
+  margin-bottom: 8px;
 }
 
 .rating {
-  color: #f1c40f;
-  margin-bottom: 1rem;
+  color: #00c950;
+  margin-bottom: 20px;
   font-size: 1.1rem;
 }
 
 .review-count {
-  color: #888;
-  font-size: 0.9rem;
-  margin-left: 5px;
+  color: #032e15;
+  font-size: 12px;
+  font-weight: 300;
+  margin-left: 6px;
 }
 
 .product-desc {
-  color: var(--text-light);
-  margin-bottom: 2rem;
+  color: #032e15;
+  margin-bottom: 30px;
+  font-weight: 300;
+  font-size: 16.18px;
 }
 
 /* Subscription Boxes */
@@ -547,14 +648,17 @@ img {
 
 .subscription-option.active {
   border: 2px solid #00c950;
-  background-color: #f0fdf4;
+  background-color: #fff;
 }
-
+.sub-option {
+  padding: 0 50px;
+}
 .sub-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem;
+  padding-top: 20px;
+  padding-bottom: 12px;
   cursor: pointer;
   position: relative;
 }
@@ -563,8 +667,13 @@ img {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: 600;
   cursor: pointer;
+  font-weight: 300;
+  font-style: Light;
+  font-size: 20px;
+  line-height: 30px;
+  letter-spacing: 0.9px;
+  color: #032e15;
 }
 
 .radio-label input {
@@ -574,25 +683,49 @@ img {
 .radio-custom {
   width: 18px;
   height: 18px;
-  border: 2px solid #aaa;
   border-radius: 50%;
   display: block;
   position: relative;
   transition: var(--transition);
+  /* Border handled by ::before to support gradient + radius */
+  border: none;
 }
 
-.radio-label input:checked + .radio-custom {
+.radio-custom::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1px; /* Border width */
+  background: linear-gradient(
+    180deg,
+    rgba(3, 46, 21, 0.6) 0%,
+    rgba(1, 102, 48, 0.6) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+.radio- input:checked + .radio-custom {
   border-color: #032e15;
 }
 
 .radio-label input:checked + .radio-custom::after {
   content: "";
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 8px;
-  height: 8px;
-  background: #032e15;
+  top: 4px;
+  left: 4px;
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 46, 21, 0.6) 0%,
+    rgba(1, 102, 48, 0.6) 100%
+  );
   border-radius: 50%;
 }
 
@@ -601,15 +734,23 @@ img {
 }
 
 .price {
-  font-weight: bold;
-  font-size: 1.1rem;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 20px;
+  line-height: 30px;
+  letter-spacing: 0.9px;
+  color: #032e15;
 }
 
 .old-price {
+  margin-left: 10px;
+  font-weight: 300;
+  font-style: Light;
+  font-size: 20px;
+  line-height: 30px;
+  letter-spacing: 0.9px;
   text-decoration: line-through;
-  color: #999;
-  font-size: 0.9rem;
-  margin-left: 5px;
+  color: #b8b8b8;
 }
 
 .popular-banner {
@@ -619,17 +760,12 @@ img {
   text-align: center;
   font-weight: bold;
   padding: 8px;
-  text-transform: uppercase;
-  font-size: 1rem;
+  font-size: 20px;
   letter-spacing: 1px;
+  font-weight: 700;
+  line-height: 24.27px;
 }
 
-.subscription-option#single-sub-option {
-  border-color: #00c950; /* Active border color by default if banner is there */
-  overflow: hidden; /* Ensure banner corners clip if card has radius */
-}
-
-/* Remove old badge */
 .badge-popular {
   display: none;
 }
@@ -638,7 +774,6 @@ img {
   max-height: 1000px; /* Arbitrary large height */
   opacity: 1;
   padding: 0 1rem 1rem 1rem;
-  border-top: 1px solid transparent;
   overflow: hidden;
   transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease,
     padding 0.4s ease, border-top-color 0.3s;
@@ -748,8 +883,8 @@ img {
 /* Double Subscription Specifics */
 .divider {
   border: 0;
-  border-top: 1px solid #eee;
-  margin: 0.5rem 0 1.5rem;
+  border-top: 1px solid #919798;
+  margin: 8px 0 18px;
 }
 
 .selection-section {
@@ -758,20 +893,26 @@ img {
 
 .selection-section h4,
 .included-section h4 {
-  font-size: 1rem;
-  margin-bottom: 1rem;
-  color: #333;
-  font-weight: 500;
+  margin-bottom: 16px;
+  font-weight: 300;
+  font-style: Light;
+  font-size: 16.18px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #032e15;
 }
 
 .fragrance-cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 0fr);
   gap: 10px;
 }
 
 .frag-card {
-  background: #fdfdfd;
+  width: 128px;
+  height: 152px;
+  max-width: 128px;
+  background: #f9f9f9;
   border: 1px solid transparent; /* default */
   border-radius: 4px;
   padding: 10px;
@@ -789,8 +930,6 @@ img {
 /* Selected State */
 .frag-card input:checked + .tag-best-seller + .card-top + .card-img,  /* Complex selector backup */
 .frag-card:has(input:checked) {
-  /* Modern browsers */
-  background: #fdfdfd; /* Keep light */
   border: 1px solid transparent; /* The radio indicator shows selection mainly? Or border? ref shows just radio. I'll add subtle border */
 }
 
@@ -828,20 +967,32 @@ img {
   display: flex;
   align-items: center;
   font-size: 0.8rem;
-  color: #666;
   margin-bottom: 5px;
+  font-weight: 300;
+  font-style: Light;
+  font-size: 13.2px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  background: linear-gradient(
+    180deg,
+    rgba(3, 46, 21, 0.6) 0%,
+    rgba(1, 102, 48, 0.6) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .tag-best-seller {
   position: absolute;
   top: -8px;
-  left: 0;
+  right: 0;
   background-color: #123d24;
   color: white;
-  font-size: 9px;
-  padding: 2px 6px;
+  font-size: 8px;
+  padding: 2px 4px;
   border-radius: 2px;
-  font-weight: bold;
+  font-weight: 700;
   text-transform: uppercase;
   z-index: 2;
 }
@@ -862,27 +1013,44 @@ img {
 /* Included Section */
 .included-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 2fr;
   gap: 15px;
   margin-bottom: 1.5rem;
 }
 
 .included-card {
-  border: 1px solid #ccc;
+  border: 1px solid #919798;
+
   border-radius: 8px;
   padding: 15px;
   text-align: center;
 }
+/* 
+.included-card-1 {
+  max-width: 166px;
+}
+
+.included-card-2 {
+  max-width: 100%;
+} */
 
 .included-card h5 {
-  font-size: 0.9rem;
-  color: #777;
-  margin-bottom: 1rem;
-  font-weight: normal;
+  color: #6f7577;
+  margin-bottom: 10px;
+  font-weight: 300;
+  font-size: 16.18px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-align: left;
 }
 
 .included-card strong {
-  color: #123d24; /* highlight color */
+  color: #032e15;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 16.18px;
+  line-height: 100%;
+  letter-spacing: 0%;
 }
 
 .inc-img-main {
@@ -894,11 +1062,12 @@ img {
 .mini-bottles {
   display: flex;
   justify-content: center;
-  gap: 5px;
+  gap: 45px;
 }
 
 .mini-bottles img {
-  height: 60px;
+  height: 94px;
+  width: 54px;
   width: auto;
   object-fit: contain;
 }
@@ -911,13 +1080,23 @@ img {
 
 .detailed-benefits li {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  gap: 6px;
   margin-bottom: 0.8rem;
-  font-size: 0.9rem;
-  color: #333;
-  line-height: 1.4;
+  color: #032e15;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 21px;
+  letter-spacing: 0.9px;
+  text-transform: capitalize;
 }
 
+.detailed-benefits li strong {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 21px;
+  letter-spacing: 0.9px;
+}
 .icon-check {
   color: #27ae60; /* Checkmark green */
   margin-right: 10px;
@@ -934,24 +1113,30 @@ img {
 
 /* --- Collection Accordion --- */
 .collection-section {
-  padding: 6rem 0;
+  padding: 96px 0;
   background: #fff;
 }
 
 .collection-section .container {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  gap: 114px;
   align-items: center;
 }
 
 .collection-content h2 {
-  font-size: 2.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 33px;
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 100%;
+  letter-spacing: 0px;
 }
 
 .accordion-item {
-  border-bottom: 1px solid #eee;
+  border: 1px solid #cdcdcd;
+  border-radius: 8px;
+  padding: 0 32px;
+  margin-bottom: 14px;
 }
 
 .accordion-header {
@@ -960,9 +1145,12 @@ img {
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
-  font-weight: 600;
-  font-size: 1.1rem;
   transition: color 0.3s;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 20px;
+  line-height: 30px;
+  letter-spacing: 0px;
 }
 
 .accordion-header:hover {
@@ -970,8 +1158,8 @@ img {
 }
 
 .toggle-icon {
-  font-size: 1.5rem;
-  font-weight: 300;
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .accordion-body {
@@ -1018,13 +1206,19 @@ img {
 }
 
 .stat-card h3 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
+  margin-bottom: 18px;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 100%;
+  letter-spacing: 0px;
 }
 
 .stat-card p {
-  font-size: 0.9rem;
-  opacity: 0.9;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  text-align: center;
 }
 
 /* --- Comparison Section --- */
@@ -1032,11 +1226,28 @@ img {
   padding: 6rem 0;
   text-align: center;
 }
-.comparison-section h2 {
-  font-size: 2.5rem;
-  margin-bottom: 3rem;
+.comparison-decore {
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  text-align: center;
+  color: #032e15;
+  margin-bottom: 38px;
 }
-
+.comparison-section h2 {
+  margin-bottom: 3rem;
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  text-align: center;
+  color: #032e15;
+}
+.comparison-table {
+  max-width: 950px;
+  margin: auto;
+}
 .comparison-header,
 .comp-row {
   display: grid;
