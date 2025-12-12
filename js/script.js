@@ -27,12 +27,9 @@ function initSearchToggle() {
 
             if (isActive) {
                 searchInput.focus();
-                // Optionally change icon to '✕' using simple text switch or rotation
-                // searchBtn.innerHTML = '✕'; 
             } else {
                 searchInput.blur();
-                searchInput.value = ''; // Clean up
-                // searchBtn.innerHTML = '🔍';
+                searchInput.value = '';
             }
         });
 
@@ -41,7 +38,6 @@ function initSearchToggle() {
             if (!searchContainer.contains(e.target) && !searchBtn.contains(e.target)) {
                 searchContainer.classList.remove('active');
                 if (headerActions) headerActions.classList.remove('search-mode');
-                // searchBtn.innerHTML = '🔍';
             }
         });
     }
@@ -89,12 +85,10 @@ function initGallery() {
 
         // Update Dots
         dots.forEach((d, i) => {
-            d.classList.toggle('active', i === index % dots.length); // Modulo if dots < thumbs
+            d.classList.toggle('active', i === index % dots.length);
         });
 
-        // Update Main Image Source (if thumbnails have src we could swap, but strictly strictly relying on provided assets logic)
-        // Here we assume thumbnails map 1:1 to main slider variants. 
-        // For this task, we can just simulate the swap effect or if thumbs have actual different images, we swap src.
+        // Update Main Image Source
         if (thumbnails[index] && thumbnails[index].src) {
             mainImg.src = thumbnails[index].src;
         }
@@ -278,6 +272,7 @@ function initCounters() {
 function initMobileMenu() {
     const hamburger = document.querySelector('.hamburger-menu');
     const navContent = document.querySelector('.nav-content');
+    const closeBtn = document.querySelector('.mobile-menu-close');
 
     if (hamburger && navContent) {
         hamburger.addEventListener('click', () => {
@@ -285,4 +280,21 @@ function initMobileMenu() {
             hamburger.classList.toggle('open');
         });
     }
+
+    if (closeBtn && navContent) {
+        closeBtn.addEventListener('click', () => {
+            navContent.classList.remove('active');
+            if (hamburger) hamburger.classList.remove('open');
+        });
+    }
+
+    // Close on overlay click (if we had an overlay, or click outside)
+    document.addEventListener('click', (e) => {
+        if (navContent.classList.contains('active') &&
+            !navContent.contains(e.target) &&
+            !hamburger.contains(e.target)) {
+            navContent.classList.remove('active');
+            if (hamburger) hamburger.classList.remove('open');
+        }
+    });
 }

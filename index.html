@@ -6,6 +6,7 @@
     <title>GTG - Live Your Best Life</title>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="icon" href="images/favicon.png" type="image/png" />
   </head>
   <body>
     <!-- Header -->
@@ -13,12 +14,22 @@
       <div class="container">
         <div class="logo">GTG</div>
         <nav class="main-nav">
-          <button class="hamburger-menu" aria-label="Toggle Menu">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
           <div class="nav-content">
+            <button class="mobile-menu-close" aria-label="Close Menu">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
             <ul class="nav-links">
               <li><a href="#">Home</a></li>
               <li class="dropdown">
@@ -42,21 +53,23 @@
               <li><a href="#">Blog</a></li>
               <li><a href="#">Contact</a></li>
             </ul>
-            <div class="header-actions">
-              <!-- Search Container -->
-              <div class="search-container">
-                <input
-                  type="text"
-                  class="search-input"
-                  placeholder="Search..."
-                />
-                <button class="search-btn" aria-label="Toggle Search">
-                  <img src="images/search.png" alt="Search" />
-                </button>
-              </div>
-              <a href="#" class="btn btn-primary shop-now-btn">Shop Now</a>
-            </div>
           </div>
+          <!-- Header Actions (Search + Shop) -->
+          <div class="header-actions">
+            <!-- Search Container -->
+            <div class="search-container">
+              <input type="text" class="search-input" placeholder="Search..." />
+              <button class="search-btn" aria-label="Toggle Search">
+                <img src="images/search.png" alt="Search" />
+              </button>
+            </div>
+            <a href="#" class="btn btn-primary shop-now-btn">Shop Now</a>
+          </div>
+          <button class="hamburger-menu" aria-label="Toggle Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
         </nav>
       </div>
     </header>
@@ -100,7 +113,6 @@
             </div>
           </div>
         </div>
-        <!-- Hero Image is now Background -->
       </section>
 
       <!-- Product Section -->
@@ -624,77 +636,209 @@
         <div class="container">
           <div class="comparison-decore">---</div>
           <h2>Why GTG is the #1 Choice</h2>
-          <div class="comparison-table">
-            <div class="comparison-header">
-              <div class="comp-col label-col">List Size</div>
-              <div class="comp-col brand-col highlight">
-                <div
-                  style="
-                    width: 40px;
-                    height: 40px;
-                    margin: 0 auto 5px;
-                    background: #032e15;
-                    border-radius: 50%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: white;
-                    font-size: 10px;
-                  "
-                >
-                  GTG
+          <div class="comparison-table-wrapper">
+            <div class="comparison-grid">
+              <!-- Header -->
+              <div class="comp-header-row">
+                <div class="comp-cell heading-cell">Qualities</div>
+                <div class="comp-cell brand-cell gtg-col">
+                  <div class="brand-img-box">
+                    <img src="images/slider_preview.png" alt="GTG" />
+                  </div>
+                  <h3>GTG</h3>
                 </div>
-                <span>GTG</span>
+                <div class="comp-cell brand-cell">
+                  <div class="brand-img-box">
+                    <img src="images/slider1.png" alt="Arose" />
+                  </div>
+                  <h3>Arose</h3>
+                </div>
+                <div class="comp-cell brand-cell">
+                  <div class="brand-img-box">
+                    <img src="images/slider2.png" alt="Bella" />
+                  </div>
+                  <h3>Bella</h3>
+                </div>
+                <div class="comp-cell brand-cell">
+                  <div class="brand-img-box">
+                    <img src="images/slider3.png" alt="Daisies" />
+                  </div>
+                  <h3>Daisies</h3>
+                </div>
               </div>
-              <div class="comp-col">Other 1</div>
-              <div class="comp-col">Other 2</div>
-              <div class="comp-col">Other 3</div>
-            </div>
 
-            <div class="comparison-rows">
-              <!-- Row 1 -->
               <div class="comp-row">
-                <div class="comp-col label-col">Third Party Certification</div>
-                <div class="comp-col highlight">
-                  <span class="check">Yes</span>
-                </div>
-                <div class="comp-col"><span class="cross">No</span></div>
-                <div class="comp-col"><span class="cross">No</span></div>
-                <div class="comp-col"><span class="cross">No</span></div>
+                <div class="comp-cell feature-cell">Potency Concentration</div>
+                <div class="comp-cell gtg-col text-value">10x</div>
+                <div class="comp-cell text-value">1x</div>
+                <div class="comp-cell text-value">1x</div>
+                <div class="comp-cell text-value">10x</div>
               </div>
-              <!-- Row 2 -->
-              <div class="comp-row">
-                <div class="comp-col label-col">Longevity</div>
-                <div class="comp-col highlight">
-                  <span class="check-circle">✔</span>
-                </div>
-                <div class="comp-col"><span class="cross-circle">✕</span></div>
-                <div class="comp-col"><span class="cross-circle">✕</span></div>
-                <div class="comp-col"><span class="cross-circle">✕</span></div>
-              </div>
-              <!-- Row 3 -->
-              <div class="comp-row">
-                <div class="comp-col label-col">Sillage</div>
-                <div class="comp-col highlight">
-                  <span class="check-circle">✔</span>
-                </div>
-                <div class="comp-col"><span class="cross-circle">✕</span></div>
-                <div class="comp-col"><span class="cross-circle">✕</span></div>
-                <div class="comp-col"><span class="cross-circle">✕</span></div>
-              </div>
-              <!-- Row 4 -->
-              <div class="comp-row">
-                <div class="comp-col label-col">Bottle Design Score</div>
-                <div class="comp-col highlight">A+</div>
-                <div class="comp-col">B</div>
-                <div class="comp-col">C</div>
-                <div class="comp-col">B-</div>
-              </div>
-            </div>
 
-            <div class="cta-container">
-              <a href="#product" class="btn btn-primary">Try Risk-Free</a>
+              <div class="comp-row">
+                <div class="comp-cell feature-cell">Longevity</div>
+                <div class="comp-cell gtg-col">
+                  <span class="icon-check-filled">
+                    <img src="images/righticon.svg" alt="righticon" />
+                  </span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-cross-outline"
+                    ><img src="images/crossicon.svg" alt="crossicon"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-cross-outline"
+                    ><img src="images/crossicon.svg" alt="crossicon"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-check-outline"
+                    ><img
+                      src="images/tick_icon_black.svg"
+                      alt="tick_icon_black"
+                  /></span>
+                </div>
+              </div>
+
+              <div class="comp-row">
+                <div class="comp-cell feature-cell">Sillage</div>
+                <div class="comp-cell gtg-col">
+                  <span class="icon-check-filled"
+                    ><img src="images/righticon.svg" alt="righticon"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-cross-outline"
+                    ><img src="images/crossicon.svg" alt="crossicon"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-cross-outline"
+                    ><img src="images/crossicon.svg" alt="crossicon"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-cross-outline"
+                    ><img src="images/crossicon.svg" alt="crossicon"
+                  /></span>
+                </div>
+              </div>
+
+              <div class="comp-row">
+                <div class="comp-cell feature-cell">Bottle Design Score</div>
+                <div class="comp-cell gtg-col text-value">9</div>
+                <div class="comp-cell text-value">5</div>
+                <div class="comp-cell text-value">6</div>
+                <div class="comp-cell text-value">2</div>
+              </div>
+
+              <div class="comp-row">
+                <div class="comp-cell feature-cell">Blend and Harmony</div>
+                <div class="comp-cell gtg-col">
+                  <span class="icon-check-filled"
+                    ><img src="images/righticon.svg" alt="righticon"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-cross-outline"
+                    ><img src="images/crossicon.svg" alt="crossicon"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-cross-outline"
+                    ><img src="images/crossicon.svg" alt="crossicon"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-cross-outline"
+                    ><img src="images/crossicon.svg" alt="crossicon"
+                  /></span>
+                </div>
+              </div>
+
+              <div class="comp-row">
+                <div class="comp-cell feature-cell">Skin Compatibility</div>
+                <div class="comp-cell gtg-col">
+                  <span class="icon-check-filled"
+                    ><img src="images/righticon.svg" alt="righticon"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-cross-outline"
+                    ><img src="images/crossicon.svg" alt="crossicon"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-cross-outline"
+                    ><img src="images/crossicon.svg" alt="crossicon"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-cross-outline"
+                    ><img src="images/crossicon.svg" alt="crossicon"
+                  /></span>
+                </div>
+              </div>
+
+              <div class="comp-row">
+                <div class="comp-cell feature-cell">Scent Profile</div>
+                <div class="comp-cell gtg-col">
+                  <span class="icon-check-filled"
+                    ><img src="images/righticon.svg" alt="righticon"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-check-outline"
+                    ><img
+                      src="images/tick_icon_black.svg"
+                      alt="tick_icon_black"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-cross-outline">
+                    <img src="images/crossicon.svg" alt="crossicon" />
+                  </span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-cross-outline"
+                    ><img src="images/crossicon.svg" alt="crossicon"
+                  /></span>
+                </div>
+              </div>
+
+              <!-- Row 8 -->
+              <div class="comp-row">
+                <div class="comp-cell feature-cell">Price vs. Quality</div>
+                <div class="comp-cell gtg-col">
+                  <span class="icon-check-filled"
+                    ><img src="images/righticon.svg" alt="righticon"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-check-outline"
+                    ><img
+                      src="images/tick_icon_black.svg"
+                      alt="tick_icon_black"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-cross-outline"
+                    ><img src="images/crossicon.svg" alt="crossicon"
+                  /></span>
+                </div>
+                <div class="comp-cell">
+                  <span class="icon-check-outline"
+                    ><img src="images/tick_icon_black.svg" alt="righticon"
+                  /></span>
+                </div>
+              </div>
             </div>
+          </div>
+          <div class="cta-container">
+            <a href="#product" class="btn btn-primary shop-now-btn"
+              >Try It Risk-Free</a
+            >
           </div>
         </div>
       </section>
@@ -703,45 +847,54 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="container">
+        <div class="logo white">GTG</div>
         <div class="footer-grid">
-          <div class="footer-brand">
-            <div class="logo white">GTG</div>
+          <!-- Col 1 -->
+          <div class="footer-col">
             <nav class="footer-nav-col">
               <a href="#">Home</a>
               <a href="#">Shop</a>
-              <a href="#">Terms</a>
+              <a href="#">Fragrances</a>
             </nav>
           </div>
-          <div class="footer-links">
+          <!-- Col 2 -->
+          <div class="footer-col">
             <nav class="footer-nav-col">
-              <a href="#">Account</a>
+              <a href="#">About Us</a>
               <a href="#">Blog</a>
               <a href="#">Contact</a>
             </nav>
           </div>
-          <!-- Social Icons -->
-          <div class="footer-social">
-            <a href="#"
-              ><img src="images/facebook.png" alt="FB" style="width: 24px"
-            /></a>
-            <a href="#"
-              ><img src="images/instagram.png" alt="IG" style="width: 24px"
-            /></a>
-            <a href="#"
-              ><img src="images/twitter.png" alt="X" style="width: 24px"
-            /></a>
+          <!-- Col 3: Socials -->
+          <div class="footer-col">
+            <nav class="footer-social-col">
+              <a href="#" class="social-link">
+                <img src="images/facebook.png" alt="Facebook" />
+                <span>Facebook</span>
+              </a>
+              <a href="#" class="social-link">
+                <img src="images/instagram.png" alt="Instagram" />
+                <span>Instagram</span>
+              </a>
+              <a href="#" class="social-link">
+                <img src="images/twitter.png" alt="X" />
+                <span>X</span>
+              </a>
+            </nav>
           </div>
+          <!-- Col 4: Newsletter -->
           <div class="footer-newsletter">
-            <p>
+            <h4>
               Join our newsletter to stay up to date on features and releases.
-            </p>
+            </h4>
             <form class="newsletter-form">
               <input type="email" placeholder="Enter your email" required />
-              <button type="submit" class="btn btn-secondary">Subscribe</button>
+              <button type="submit" class="btn btn-subscribe">Subscribe</button>
             </form>
             <p class="legal-text">
-              By subscribing you agree to our Privacy Policy and provide consent
-              to receive updates.
+              By subscribing you agree to with our
+              <a href="#" style="text-decoration: underline">Privacy Policy</a>
+              and provide consent to receive updates from our company.
             </p>
           </div>
         </div>
