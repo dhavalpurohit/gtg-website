@@ -346,7 +346,9 @@
   .sub-option {
     padding: 0 10px;
   }
-
+  .fragrance-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .product-info-wrapper,
   .product-gallery-wrapper {
     width: 90%;
