@@ -342,4 +342,14 @@
   .frag-card {
     min-height: 120px;
   }
+
+  .sub-option {
+    padding: 0 10px;
+  }
+
+  .product-info-wrapper,
+  .product-gallery-wrapper {
+    width: 90%;
+    margin: 0 auto;
+  }
 }
