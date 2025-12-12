@@ -386,7 +386,8 @@ img {
   min-height: 100vh;
   padding-top: 160px;
   padding-bottom: 4rem;
-  background: url("../images/landing_bg_image.png") no-repeat center bottom;
+  background: url("../assets/images/landing_bg_image.png") no-repeat center
+    bottom;
   background-size: cover;
   display: flex;
   align-items: flex-start;
